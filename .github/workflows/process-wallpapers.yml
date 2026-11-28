@@ -1,0 +1,88 @@
+name: Process Wallpapers & Deploy Gallery
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'thumbnails/**'
+      - 'wallpapers_data.js'
+      - 'README.md'
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install Pillow
+
+      - name: Generate Thumbnails
+        run: |
+          python3 scripts/generate_thumbnails.py
+
+      - name: Rebuild Gallery Data
+        run: |
+          python3 scripts/build_gallery.py
+
+      - name: Commit & Push Changes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add thumbnails/ wallpapers_data.js
+          if git diff --staged --quiet; then
+            echo "No new thumbnails or data changes to commit."
+          else
+            git commit -m "chore(auto): update thumbnails and gallery metadata [skip ci]"
+            git push
+          fi
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Prepare Gallery Distribution
+        run: |
+          mkdir -p dist
+          cp index.html wallpapers_data.js dist/
+          cp -r thumbnails dist/
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'dist'
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

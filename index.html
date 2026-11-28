@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wallpapers — sahilsh</title>
+  <meta name="description" content="A curated archive of 1,285 high-resolution wallpapers, organized by style and theme.">
+  <link rel="icon" href="https://sahilsh.me/favicon.ico" type="image/x-icon" sizes="16x16">
+
+  <!-- Google Fonts: Calistoga (headings on sahilsh.me) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: 224 71.4% 4.1%;
+      --foreground: 210 20% 98%;
+      --card: 224 71.4% 5.5%;
+      --card-foreground: 210 20% 98%;
+      --border: 215 27.9% 16.9%;
+      --input: 215 27.9% 16.9%;
+      --primary: 210 20% 98%;
+      --primary-foreground: 224 71.4% 4.1%;
+      --secondary: 215 27.9% 14%;
+      --secondary-foreground: 210 20% 98%;
+      --muted: 215 27.9% 14%;
+      --muted-foreground: 217.9 10.6% 64.9%;
+      --accent: 215 27.9% 16.9%;
+      --accent-foreground: 210 20% 98%;
+      --radius: 0.65rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-color: hsl(var(--border));
+    }
+
+    body {
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* sahilsh.me Serif Title Font */
+    .title {
+      font-family: 'Calistoga', serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .link {
+      color: hsl(var(--muted-foreground));
+      transition: color 0.15s ease;
+    }
+    .link:hover {
+      color: hsl(var(--foreground));
+    }
+
+    /* Sticky Navbar matching sahilsh.me */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: hsla(var(--background) / 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid hsl(var(--border));
+      padding: 16px 24px;
+    }
+
+    .nav-container {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-brand .title {
+      font-size: 22px;
+      font-weight: 400;
+      color: hsl(var(--foreground));
+    }
+
+    .nav-badge {
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      background: hsl(var(--secondary));
+      color: hsl(var(--muted-foreground));
+      border: 1px solid hsl(var(--border));
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1350px;
+      width: 100%;
+      margin: 36px auto 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: hsl(var(--foreground));
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: hsl(var(--muted-foreground));
+      font-weight: 300;
+      max-width: 640px;
+    }
+
+    /* Search & Filter Controls */
+    .controls-wrapper {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+      padding: 9px 14px 9px 38px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+    }
+
+    .search-box input:focus {
+      border-color: hsl(var(--foreground) / 0.5);
+      box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.2);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: hsl(var(--muted-foreground));
+      pointer-events: none;
+    }
+
+    /* Category Filter Badges */
+    .categories-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--muted-foreground));
+      padding: 5px 12px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .cat-btn:hover {
+      background: hsl(var(--accent));
+      color: hsl(var(--foreground));
+      border-color: hsl(var(--foreground) / 0.2);
+    }
+
+    .cat-btn.active {
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--primary));
+      font-weight: 600;
+    }
+
+    .cat-count {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+
+    /* Meta Bar */
+    .meta-bar {
+      max-width: 1350px;
+      width: 100%;
+      margin: 18px auto 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: hsl(var(--muted-foreground));
+    }
+
+    /* Gallery Grid */
+    main {
+      max-width: 1350px;
+      width: 100%;
+      margin: 16px auto 60px auto;
+      padding: 0 24px;
+      flex: 1;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    /* Card styling matching sahilsh.me project cards */
+    .card {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      border-color: hsl(var(--foreground) / 0.35);
+      transform: translateY(-2px);
+    }
+
+    .card-thumb-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: hsl(var(--secondary));
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-thumb {
+      transform: scale(1.04);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: hsla(var(--background) / 0.85);
+      backdrop-filter: blur(4px);
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: capitalize;
+    }
+
+    .card-body {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid hsl(var(--border));
+      background: hsl(var(--card));
+    }
+
+    .card-filename {
+      font-size: 13px;
+      font-weight: 400;
+      color: hsl(var(--foreground));
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Shadcn Minimalist Buttons */
+    .btn-action {
+      background: transparent;
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--muted-foreground));
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: hsl(var(--accent));
+      color: hsl(var(--foreground));
+      border-color: hsl(var(--foreground) / 0.3);
+    }
+
+    .btn-action svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-action.downloading {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Load More Button */
+    .load-more-box {
+      display: flex;
+      justify-content: center;
+      margin-top: 36px;
+    }
+
+    .btn-load-more {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+      padding: 10px 24px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-load-more:hover {
+      background: hsl(var(--accent));
+      border-color: hsl(var(--foreground) / 0.3);
+    }
+
+    /* Modal / Lightbox matching sahilsh.me dark aesthetic */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: hsla(224, 71.4%, 4.1%, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .modal-img-wrap {
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: hsl(var(--card));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-footer {
+      margin-top: 12px;
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .modal-title-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: hsl(var(--foreground));
+    }
+
+    .modal-sub-text {
+      font-size: 12px;
+      color: hsl(var(--muted-foreground));
+    }
+
+    .btn-download-primary {
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-download-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-download-primary svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -34px;
+      right: 0;
+      background: none;
+      border: none;
+      color: hsl(var(--muted-foreground));
+      font-size: 26px;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .modal-close:hover {
+      color: hsl(var(--foreground));
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: hsl(var(--card));
+      color: hsl(var(--foreground));
+      border: 1px solid hsl(var(--border));
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: hsl(var(--muted-foreground));
+      grid-column: 1 / -1;
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      color: hsl(var(--foreground));
+      margin-bottom: 6px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spin 0.8s linear infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar (sahilsh.me design) -->
+  <header>
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="https://sahilsh.me" target="_blank" class="title link" style="color: hsl(var(--foreground));">sahilsh.me</a>
+        <span style="color: hsl(var(--muted-foreground)); font-size: 14px;">/</span>
+        <span class="title" style="font-size: 20px;">wallpapers</span>
+        <span class="nav-badge">1,285</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="https://sahilsh.me" target="_blank" class="link">portfolio</a>
+        <a href="https://github.com/sahilsh-dev/my-wallpapers" target="_blank" class="link" style="display: flex; align-items: center; gap: 6px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+          github
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <div class="hero">
+    <div class="hero-header">
+      <h1 class="title">wallpapers archive</h1>
+      <p>A curated collection of 1,285 high-resolution wallpapers and desktop backgrounds. Click any wallpaper to preview or download in original full resolution.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-wrapper">
+      <div class="search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search wallpapers by title..." autocomplete="off">
+      </div>
+
+      <div class="categories-bar" id="categoriesBar"></div>
+    </div>
+  </div>
+
+  <!-- Meta Info -->
+  <div class="meta-bar">
+    <span id="statsCount">Loading archive...</span>
+    <span style="font-size: 12px;">Fast CDN delivery via GitHub raw</span>
+  </div>
+
+  <!-- Gallery Grid -->
+  <main>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <div class="load-more-box">
+      <button id="loadMoreBtn" class="btn-load-more" style="display: none;">load more wallpapers</button>
+    </div>
+  </main>
+
+  <!-- Fullscreen Modal / Lightbox -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <div class="modal-img-wrap">
+        <img src="" alt="Full Preview" class="modal-img" id="modalImg">
+      </div>
+      <div class="modal-footer">
+        <div>
+          <div class="modal-title-text" id="modalTitle">Wallpaper</div>
+          <div class="modal-sub-text" id="modalCategory">Category</div>
+        </div>
+        <button class="btn-download-primary" id="modalDownloadBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download Original</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastNotification">Download started</div>
+
+  <!-- Wallpaper Data Manifest -->
+  <script src="wallpapers_data.js"></script>
+
+  <script>
+    // GitHub raw base URL
+    const RAW_BASE_URL = "https://raw.githubusercontent.com/sahilsh-dev/my-wallpapers/main/";
+
+    // State
+    let allWallpapers = typeof WALLPAPERS_DATA !== 'undefined' ? WALLPAPERS_DATA : [];
+    let filteredWallpapers = [...allWallpapers];
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let currentPage = 1;
+    const PAGE_SIZE = 60;
+    let currentModalItem = null;
+
+    // Elements
+    const galleryGrid = document.getElementById('galleryGrid');
+    const categoriesBar = document.getElementById('categoriesBar');
+    const searchInput = document.getElementById('searchInput');
+    const statsCount = document.getElementById('statsCount');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalDownloadBtn = document.getElementById('modalDownloadBtn');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const toast = document.getElementById('toastNotification');
+
+    const CATEGORY_NAMES = {
+      'all': 'all',
+      'numbered': 'numbered',
+      'b-series': 'b-series',
+      'wallhaven': 'wallhaven',
+      'nature-landscape': 'nature',
+      'anime': 'anime',
+      'art-abstract': 'abstract',
+      'city-architecture': 'architecture',
+      'minimal-linux': 'minimal & linux',
+      'bspwm-wm': 'bspwm',
+      'scifi-cyberpunk': 'sci-fi',
+      'blurred': 'blurred',
+      'dominik-mayer': 'dominik mayer',
+      'wallpaper-series': 'series'
+    };
+
+    function initCategories() {
+      const counts = { all: allWallpapers.length };
+      allWallpapers.forEach(w => {
+        counts[w.cat] = (counts[w.cat] || 0) + 1;
+      });
+
+      const categories = ['all', ...Object.keys(CATEGORY_NAMES).filter(k => k !== 'all' && counts[k])];
+
+      categoriesBar.innerHTML = categories.map(cat => `
+        <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">
+          ${CATEGORY_NAMES[cat] || cat}
+          <span class="cat-count">${counts[cat] || 0}</span>
+        </button>
+      `).join('');
+
+      categoriesBar.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          categoriesBar.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyFilters();
+        });
+      });
+    }
+
+    function applyFilters() {
+      filteredWallpapers = allWallpapers.filter(w => {
+        const matchesCat = activeCategory === 'all' || w.cat === activeCategory;
+        const matchesSearch = !searchQuery || w.name.toLowerCase().includes(searchQuery) || w.cat.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      currentPage = 1;
+      galleryGrid.innerHTML = '';
+      updateStats();
+      renderPage();
+    }
+
+    function updateStats() {
+      statsCount.textContent = `showing ${Math.min(currentPage * PAGE_SIZE, filteredWallpapers.length)} of ${filteredWallpapers.length} wallpapers`;
+    }
+
+    function renderPage() {
+      const startIndex = (currentPage - 1) * PAGE_SIZE;
+      const endIndex = startIndex + PAGE_SIZE;
+      const pageItems = filteredWallpapers.slice(startIndex, endIndex);
+
+      if (pageItems.length === 0 && currentPage === 1) {
+        galleryGrid.innerHTML = `
+          <div class="empty-state">
+            <h3 class="title">no wallpapers found.</h3>
+            <p>Try searching for a different keyword or selecting another category.</p>
+          </div>
+        `;
+        loadMoreBtn.style.display = 'none';
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      pageItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const rawUrl = `${RAW_BASE_URL}${encodeURIComponent(item.cat)}/${encodeURIComponent(item.name)}`;
+
+        card.innerHTML = `
+          <div class="card-thumb-wrapper">
+            <img src="${item.thumb}" class="card-thumb" loading="lazy" alt="${item.name}" onerror="this.src='${rawUrl}'">
+            <span class="card-badge">${item.cat.replace('-', ' ')}</span>
+          </div>
+          <div class="card-body">
+            <span class="card-filename" title="${item.name}">${item.name}</span>
+            <div class="card-actions">
+              <button class="btn-action btn-preview" title="Preview Full Size">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+              <button class="btn-action btn-download" title="Download Full Resolution">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.card-thumb-wrapper').addEventListener('click', () => openModal(item));
+        card.querySelector('.btn-preview').addEventListener('click', () => openModal(item));
+        card.querySelector('.btn-download').addEventListener('click', (e) => {
+          e.stopPropagation();
+          downloadWallpaper(item, e.currentTarget);
+        });
+
+        fragment.appendChild(card);
+      });
+
+      galleryGrid.appendChild(fragment);
+
+      if (endIndex < filteredWallpapers.length) {
+        loadMoreBtn.style.display = 'block';
+      } else {
+        loadMoreBtn.style.display = 'none';
+      }
+
+      updateStats();
+    }
+
+    async function downloadWallpaper(item, buttonEl) {
+      const downloadUrl = `${RAW_BASE_URL}${encodeURIComponent(item.cat)}/${encodeURIComponent(item.name)}`;
+      const isModalBtn = buttonEl && buttonEl.id === 'modalDownloadBtn';
+
+      if (buttonEl) {
+        buttonEl.classList.add('downloading');
+        if (isModalBtn) {
+          buttonEl.innerHTML = `
+            <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10"></path>
+            </svg>
+            <span>Downloading...</span>
+          `;
+        } else {
+          buttonEl.innerHTML = `
+            <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+              <path d="M12 2a10 10 0 0 1 10 10"></path>
+            </svg>
+          `;
+        }
+      }
+
+      showToast(`Downloading ${item.name}...`);
+
+      try {
+        const response = await fetch(downloadUrl);
+        if (!response.ok) throw new Error("Fetch failed");
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = item.name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(blobUrl);
+
+        showToast(`Saved ${item.name}!`);
+      } catch (err) {
+        console.warn("Fallback download trigger:", err);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.target = '_blank';
+        a.download = item.name;
+        a.click();
+      } finally {
+        if (buttonEl) {
+          buttonEl.classList.remove('downloading');
+          if (isModalBtn) {
+            buttonEl.innerHTML = `
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Original</span>
+            `;
+          } else {
+            buttonEl.innerHTML = `
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            `;
+          }
+        }
+      }
+    }
+
+    function openModal(item) {
+      currentModalItem = item;
+      const rawUrl = `${RAW_BASE_URL}${encodeURIComponent(item.cat)}/${encodeURIComponent(item.name)}`;
+      modalImg.src = rawUrl;
+      modalTitle.textContent = item.name;
+      modalCategory.textContent = `category: ${item.cat}`;
+      modalDownloadBtn.classList.remove('downloading');
+      modalDownloadBtn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download Original</span>
+      `;
+      modalBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      modalImg.src = '';
+      document.body.style.overflow = '';
+      currentModalItem = null;
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    modalDownloadBtn.addEventListener('click', () => {
+      if (currentModalItem) {
+        downloadWallpaper(currentModalItem, modalDownloadBtn);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    let toastTimeout;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    let searchTimeout;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        applyFilters();
+      }, 150);
+    });
+
+    loadMoreBtn.addEventListener('click', () => {
+      currentPage++;
+      renderPage();
+    });
+
+    window.addEventListener('scroll', () => {
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 500) {
+        if (loadMoreBtn.style.display !== 'none') {
+          currentPage++;
+          renderPage();
+        }
+      }
+    });
+
+    initCategories();
+    applyFilters();
+  </script>
+</body>
+</html>
